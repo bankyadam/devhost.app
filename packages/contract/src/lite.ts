@@ -9,6 +9,9 @@ export const CONTRACT_MINOR = 5;
 /** Optional features of this contract revision (envelope.capabilities). */
 export const CAPABILITIES: readonly string[] = ['snapshot-event'];
 
+/** Ports reserved per environment: `portBase` … `portBase + ENV_PORT_BLOCK - 1`. */
+export const ENV_PORT_BLOCK = 10;
+
 export const ExitCode = {
   Ok: 0,
   ChecksFailed: 1,

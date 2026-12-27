@@ -1,3 +1,4 @@
+import { ENV_PORT_BLOCK } from '@devhost/contract';
 import type { DashData } from '@devhost/contract';
 
 const pct = (v: number | null): string => (v === null ? '-' : `${v.toFixed(0)}%`);
@@ -32,7 +33,7 @@ export function renderTop(d: DashData): string {
   lines.push(
     ...table([
       ['ENVIRONMENT', 'SERVICE', 'CPU', 'RAM', 'CONTAINERS', 'PORTS', 'SESSIONS'],
-      ...d.environments.map((e) => [`${e.account}/${e.name}`, e.service.state, pct(e.cpuPercent), mb(e.rssBytes), `${pct(e.containerCpuPercent)} ${mb(e.containerMemBytes)}`, e.portBase === null ? '-' : `${e.portBase}-${e.portBase + 99}`, String(e.activeSessions)]),
+      ...d.environments.map((e) => [`${e.account}/${e.name}`, e.service.state, pct(e.cpuPercent), mb(e.rssBytes), `${pct(e.containerCpuPercent)} ${mb(e.containerMemBytes)}`, e.portBase === null ? '-' : `${e.portBase}-${e.portBase + ENV_PORT_BLOCK - 1}`, String(e.activeSessions)]),
     ]),
   );
   lines.push('');

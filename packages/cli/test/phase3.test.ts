@@ -300,7 +300,7 @@ describe('environments', () => {
     env.out.length = 0;
     feed(env, { id: 'trust-workspace', value: true }, { id: 'enable-remote-control', value: true });
     expect(await env.run('env', 'create', '--account', 'business', '--name', 'second', '--json')).toBe(0);
-    expect(lastResult(env).data).toMatchObject({ portBase: 3100 });
+    expect(lastResult(env).data).toMatchObject({ portBase: 3010 });
   });
 
   it('a declined trust prompt leaves the config and warns', async () => {

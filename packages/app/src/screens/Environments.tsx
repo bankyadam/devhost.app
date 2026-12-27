@@ -1,3 +1,4 @@
+import { ENV_PORT_BLOCK } from '@devhost/contract/lite';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { AccountListData, DashData, EnvListData, StorageStatusData } from '@devhost/contract/lite';
 import { useApp } from '../app-context';
@@ -106,7 +107,7 @@ export function Environments({ qr, onQr }: { qr: boolean; onQr: (on: boolean) =>
                       <td className="num">{pct(m?.cpuPercent)}</td>
                       <td className="num">{bytes(m?.rssBytes)}</td>
                       <td className="num">{m?.containerCpuPercent == null ? '–' : `${pct(m.containerCpuPercent)} · ${bytes(m.containerMemBytes)}`}</td>
-                      <td className="mono">{e.portBase === null ? '–' : `${e.portBase}–${e.portBase + 99}`}</td>
+                      <td className="mono">{e.portBase === null ? '–' : `${e.portBase}–${e.portBase + ENV_PORT_BLOCK - 1}`}</td>
                       <td>{e.asleep ? <span title={`Since ${new Date(e.asleep.at).toLocaleString()}. Starts with the next session: ${e.asleep.services.join(', ')}`}><Badge>asleep</Badge></span> : e.compose}</td>
                       <td className="num">{bytes(m?.diskBytes)}</td>
                       <td className="num">{m?.activeSessions ?? '–'}</td>

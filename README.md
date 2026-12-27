@@ -54,7 +54,7 @@ The environment now shows up in the Claude app under the `business` account, and
 ## Concepts
 
 - **Account**: one claude.ai login. At most one is the *default* (uses Claude Code's default config dir, `CLAUDE_CONFIG_DIR` unset); every other account uses `~/.claude-<name>`. Accounts are data in the config, none are built in. Account root: `~/work/<name>/`.
-- **Environment**: one project (a git repo under an account root) with its own Remote Control service, a 100-port block (`$DEVHOST_PORT_BASE`…+99), and optional Docker Compose services (project `devhost-<name>`).
+- **Environment**: one project (a git repo under an account root) with its own Remote Control service, a 10-port block (`$DEVHOST_PORT_BASE`…+9), and optional Docker Compose services (project `devhost-<name>`).
 - **Routing**: direnv sets `CLAUDE_CONFIG_DIR` for everything below an account root; git identity is switched with `includeIf`; services get the same variables explicitly.
 
 ## Commands
@@ -115,7 +115,7 @@ Also available for the desktop app (same contract): `config raw` (the file with 
 
 **The collector accepts only local, authenticated clients.** It listens on `127.0.0.1` only and rejects, before reading a body: any request with an `Origin` header (a browser page cannot feed it, which also stops CSRF), any `Host` other than `127.0.0.1:<its port>` (DNS rebinding), and, on `/v1/*` and `/hooks`, a missing or wrong bearer token (`Authorization: Bearer …`, or `?token=` in the hook URL; compared in constant time). The token is created once at `~/.local/share/devhost/collector-token` (mode 600); `apply` writes it into each account's Claude settings (`OTEL_EXPORTER_OTLP_HEADERS` and the hook URL). Anyone who can read your home directory can read it, but then they can read the database too.
 
-**Generated CLAUDE.md and dev servers.** The managed block in each account's `CLAUDE.md` tells Claude Code to start dev servers bound to `0.0.0.0` on a port from the environment's block (`$DEVHOST_PORT_BASE`…+99) and to report them as `http://<hostname>:<port>`. That is what makes a dev server reachable from your MacBook or phone over Tailscale, but `0.0.0.0` also means every network the Mac mini is on: a server Claude starts is open to the LAN, with whatever authentication the project has (usually none). On an untrusted network, edit the block's wording (`templates/CLAUDE.md.mustache` before `apply`, or the rule in the account's `CLAUDE.md` outside the managed block), or limit the ports with the macOS firewall.
+**Generated CLAUDE.md and dev servers.** The managed block in each account's `CLAUDE.md` tells Claude Code to start dev servers bound to `0.0.0.0` on a port from the environment's block (`$DEVHOST_PORT_BASE`…+9) and to report them as `http://<hostname>:<port>`. That is what makes a dev server reachable from your MacBook or phone over Tailscale, but `0.0.0.0` also means every network the Mac mini is on: a server Claude starts is open to the LAN, with whatever authentication the project has (usually none). On an untrusted network, edit the block's wording (`templates/CLAUDE.md.mustache` before `apply`, or the rule in the account's `CLAUDE.md` outside the managed block), or limit the ports with the macOS firewall.
 
 ## Dashboard, alerts and their limits
 

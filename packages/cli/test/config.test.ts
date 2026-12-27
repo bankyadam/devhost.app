@@ -66,7 +66,7 @@ describe('validateSemantics', () => {
   it('allows the collector port inside an account range but not inside an environment block', () => {
     const ok = cfg('accounts:' + account('a') + '\ncollector: { port: 4318 }\n');
     expect(validateSemantics(ok)).toEqual([]);
-    const bad = cfg('accounts:' + account('a') + '\ncollector: { port: 4318 }\nenvironments:\n  - { name: x, account: a, portBase: 4300 }\n');
+    const bad = cfg('accounts:' + account('a') + '\ncollector: { port: 4318 }\nenvironments:\n  - { name: x, account: a, portBase: 4310 }\n');
     expect(validateSemantics(bad).map((i) => i.message).join('|')).toContain('contains the collector port 4318');
   });
 
@@ -76,8 +76,8 @@ describe('validateSemantics', () => {
         '\nenvironments:\n' +
         '  - { name: x, account: ghost }\n' +
         '  - { name: y, account: a, portBase: 4100 }\n' +
-        '  - { name: y, account: a, portBase: 4150 }\n' +
-        '  - { name: z, account: a, portBase: 4950 }\n',
+        '  - { name: y, account: a, portBase: 4105 }\n' +
+        '  - { name: z, account: a, portBase: 4995 }\n',
     );
     const messages = validateSemantics(c).map((i) => i.message).join('|');
     expect(messages).toContain('unknown account "ghost"');

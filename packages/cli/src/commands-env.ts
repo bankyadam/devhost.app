@@ -1,3 +1,4 @@
+import { ENV_PORT_BLOCK } from '@devhost/contract';
 import { open, readFile, stat } from 'node:fs/promises';
 import type { DevhostConfig, EnvChangeData, EnvListData, EnvLogsData } from '@devhost/contract';
 import { runSteps } from './apply.js';
@@ -86,7 +87,7 @@ export function envListCommand(deps: Deps, g: GlobalOptions): Promise<number> {
     const human =
       environments.length === 0
         ? 'No environments yet. Create one with `devhost env create --account <a> --name <n> [--repo <url>]`.'
-        : ['NAME\tACCOUNT\tPORTS\tSERVICE\tCOMPOSE\tDIR', ...environments.map((e) => [e.name, e.account, e.portBase === null ? '-' : `${e.portBase}-${e.portBase + 99}`, e.service.state, e.asleep ? 'asleep' : e.compose, e.dir].join('\t'))].join('\n');
+        : ['NAME\tACCOUNT\tPORTS\tSERVICE\tCOMPOSE\tDIR', ...environments.map((e) => [e.name, e.account, e.portBase === null ? '-' : `${e.portBase}-${e.portBase + ENV_PORT_BLOCK - 1}`, e.service.state, e.asleep ? 'asleep' : e.compose, e.dir].join('\t'))].join('\n');
     return { data: { environments }, human };
   });
 }
@@ -149,7 +150,7 @@ export function envCreateCommand(deps: Deps, g: GlobalOptions, opts: EnvCreateOp
       };
       reporter.step('config', 'start', `add environment ${opts.name} to ${g.configPath}`);
       ({ config } = await editConfigFile(g.configPath, deps.now(), (doc) => appendTo(doc, 'environments', entry)));
-      reporter.step('config', 'changed', `port block ${portBase}-${portBase + 99}`);
+      reporter.step('config', 'changed', `port block ${portBase}-${portBase + ENV_PORT_BLOCK - 1}`);
     }
 
     const exec = newExecutor(deps, g, reporter, false);
@@ -194,7 +195,7 @@ export function envCreateCommand(deps: Deps, g: GlobalOptions, opts: EnvCreateOp
       data,
       error: outcome.error,
       cancelled: outcome.cancelled,
-      human: outcome.error || outcome.cancelled ? [] : ['', `✅ Environment ${opts.account}/${opts.name} ready in ${dir} (ports ${portBase}-${portBase + 99}).`],
+      human: outcome.error || outcome.cancelled ? [] : ['', `✅ Environment ${opts.account}/${opts.name} ready in ${dir} (ports ${portBase}-${portBase + ENV_PORT_BLOCK - 1}).`],
     };
   });
 }

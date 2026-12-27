@@ -101,7 +101,7 @@ environments:                        # managed by `devhost env ...`, editable by
   - name: acme-api
     account: business
     repo: git@github.com:acme/api.git    # omit for `git init`
-    portBase: 4100                       # allocated automatically if omitted: 100-port block inside portRange
+    portBase: 4100                       # allocated automatically if omitted: 10-port block inside portRange
     remoteControl: { enabled: true, spawn: worktree, permissionMode: acceptEdits }
     compose: auto                        # auto (start if compose file exists) | off
     alerts: { dailyCostUsd: 40, hourlyCostUsd: 10 }   # estimates; null or omitted = no alert
@@ -225,7 +225,7 @@ Doctor warns when another `claude` comes before the recorded one on the services
 For each entry in `environments` (also triggered by `devhost env create`):
 
 1. **Directory:** `<account root>/<name>`. Clone `repo`, or `git init` if none.
-2. **Ports:** allocate `portBase` (100-port block inside the account's `portRange`) if missing; persist it to config. No two environments overlap.
+2. **Ports:** allocate `portBase` (10-port block inside the account's `portRange`) if missing; persist it to config. No two environments overlap.
 3. **`.envrc`** in the environment dir, excluded via `.git/info/exclude` (never committed):
    ```bash
    source_up                                   # inherits the account's CLAUDE_CONFIG_DIR
@@ -346,7 +346,7 @@ Commands (`devhost storage …`, A11):
   (what changed, test results, open questions), send a push notification, and STOP.
 - Commit only after explicit approval. Push only to feature branches, never to main.
 - Dev servers: bind to 0.0.0.0 and use a free port between $DEVHOST_PORT_BASE and
-  $DEVHOST_PORT_BASE+99 (parallel worktrees run side by side).
+  $DEVHOST_PORT_BASE+9 (parallel worktrees run side by side).
   Report the URL as http://<hostname>:<port>.
 ```
 

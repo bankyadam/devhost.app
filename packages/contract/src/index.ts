@@ -7,7 +7,7 @@ export { schemas, type SchemaName };
 
 /** Version of the --json contract (spec A9). Bump the major on breaking changes. */
 import type { ExitCode } from './lite.js';
-export { CONTRACT_VERSION, CONTRACT_MINOR, CAPABILITIES, ExitCode } from './lite.js';
+export { CONTRACT_VERSION, CONTRACT_MINOR, CAPABILITIES, ENV_PORT_BLOCK, ExitCode } from './lite.js';
 
 /** Process exit codes (spec A9): one definition, in lite.ts. */
 export type ExitCode = (typeof ExitCode)[keyof typeof ExitCode];

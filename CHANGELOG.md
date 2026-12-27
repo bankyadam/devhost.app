@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Changed
+- An environment reserves 10 ports instead of 100 (`$DEVHOST_PORT_BASE`…+9), so an account's range holds 100 environments. Existing `portBase` values stay valid; run `devhost apply` to update the dev-server rule in the generated `CLAUDE.md`.
+
 ### Added
 - `devhost session start <env> --worktree <name>`: a new background session on Remote Control in a new worktree of the environment (account, ports and OTel attributes of the environment), prompt from `--prompt` or `--prompt-file` (`-` is stdin); returns its session id, job id, branch and claude.ai link.
 - `devhost session list [--env] [--account]`: the open sessions and today's ended ones with state, `waitingFor` (permission / question), branch and claude.ai link, from the collector's database only.

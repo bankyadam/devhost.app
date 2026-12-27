@@ -1,3 +1,4 @@
+import { ENV_PORT_BLOCK } from '@devhost/contract';
 import { createServer } from 'node:net';
 import { existsSync, realpathSync } from 'node:fs';
 import { join } from 'node:path';
@@ -371,7 +372,7 @@ async function oneEnv(c: DoctorContext, a: Account, e: Environment): Promise<Che
   const base = e.portBase ?? 0;
   const collectorPort = config.collector?.port ?? 4318;
   if (base > 0 && collectorPort >= base && collectorPort < base + 100) {
-    out.push(fail(`${id}.ports`, `the port block ${base}-${base + 99} contains the collector port ${collectorPort}`, `devhost config set /environments/<index>/portBase <free base>`));
+    out.push(fail(`${id}.ports`, `the port block ${base}-${base + ENV_PORT_BLOCK - 1} contains the collector port ${collectorPort}`, `devhost config set /environments/<index>/portBase <free base>`));
   } else if (base > 0) {
     out.push(...(await portConflicts(c, e, id, base)));
   }
@@ -417,7 +418,7 @@ async function portConflicts(c: DoctorContext, e: Environment, id: string, base:
   const { exec } = c;
   const busy: number[] = [];
   for (let port = base; port < base + 100; port++) if (!(await portFree(port))) busy.push(port);
-  if (busy.length === 0) return [ok(`${id}.ports`, `block ${base}-${base + 99} is free of conflicts`)];
+  if (busy.length === 0) return [ok(`${id}.ports`, `block ${base}-${base + ENV_PORT_BLOCK - 1} is free of conflicts`)];
   const ps = parsePs((await exec.query('ps', ['-axo', 'pid=,ppid=,pcpu=,rss=,command='])).stdout);
   const svc = await daemonState(exec, rcLabel(e.account, e.name));
   const mine = new Set(svc.pid ? subtree(ps, svc.pid).map((p) => p.pid) : []);
@@ -431,7 +432,7 @@ async function portConflicts(c: DoctorContext, e: Environment, id: string, base:
     if (/colima|lima|docker|vz|com\.apple/i.test(cmd)) continue;
     conflicts.push(`${port} (${cmd.split(' ')[0]?.split('/').pop() || (others[0] ? `pid ${others[0]}` : 'unknown')})`);
   }
-  return conflicts.length === 0 ? [ok(`${id}.ports`, `block ${base}-${base + 99} is free of conflicts`)] : [warn(`${id}.ports`, `ports in ${base}-${base + 99} are used by other processes: ${conflicts.join(', ')}`, 'Stop them or move this environment to another block')];
+  return conflicts.length === 0 ? [ok(`${id}.ports`, `block ${base}-${base + ENV_PORT_BLOCK - 1} is free of conflicts`)] : [warn(`${id}.ports`, `ports in ${base}-${base + ENV_PORT_BLOCK - 1} are used by other processes: ${conflicts.join(', ')}`, 'Stop them or move this environment to another block')];
 }
 
 /**

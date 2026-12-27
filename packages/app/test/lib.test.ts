@@ -159,13 +159,13 @@ describe('port prediction matches the CLI', () => {
   const config = parseConfig(`machine: { hostname: m }\nnotify: { topic: devhost-abcdefgh }\naccounts:\n  - { name: a, default: true, root: /r, portRange: [4000, 4999], git: { name: A, email: a@b.c } }`, '/c');
   it('environment blocks (collector 4318 skipped)', () => {
     const account = config.accounts![0]!;
-    for (const taken of [[], [4000], [4000, 4100], [4000, 4100, 4200], [4000, 4100, 4200, 4400]]) {
+    for (const taken of [[], [4000], [4000, 4010], [4000, 4100], [4300, 4320]]) {
       const base = taken.map((b, i) => ({ name: `e${i}`, account: 'a', portBase: b }));
       const cfg = { ...config, environments: base };
       expect(predictEnvBlock(account.portRange, taken, 4318)).toBe(allocatePortBase(cfg, account));
     }
-    expect(predictEnvBlock(account.portRange, [4000, 4100, 4200], 4318)).toBe(4400); // 4300-4399 holds the collector
-    expect(predictEnvBlock([4000, 4099], [4000], 4318)).toBeNull();
+    expect(predictEnvBlock([4300, 4399], [4300], 4318)).toBe(4320); // 4310-4319 holds the collector
+    expect(predictEnvBlock([4000, 4009], [4000], 4318)).toBeNull();
   });
   it('account ranges', () => {
     expect(predictAccountRange([])).toEqual([3000, 3999]);

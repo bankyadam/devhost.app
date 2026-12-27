@@ -1,7 +1,5 @@
-import type { DevhostConfig, ValidationIssue } from '@devhost/contract';
+import { ENV_PORT_BLOCK, type DevhostConfig, type ValidationIssue } from '@devhost/contract';
 import { BUILTIN_AGENTS } from '../agents/catalog.js';
-
-const BLOCK = 100;
 
 /** Cross-field rules a JSON Schema cannot express. Returns [] when the config is consistent. */
 export function validateSemantics(config: DevhostConfig): ValidationIssue[] {
@@ -67,11 +65,11 @@ export function validateSemantics(config: DevhostConfig): ValidationIssue[] {
     }
     if (e.portBase !== undefined) {
       const [lo, hi] = accounts[accountIndex]!.portRange;
-      if (e.portBase < lo || e.portBase + BLOCK - 1 > hi) {
-        add(`/environments/${i}/portBase`, `block ${e.portBase}-${e.portBase + BLOCK - 1} is outside account "${e.account}" port range ${lo}-${hi}`);
+      if (e.portBase < lo || e.portBase + ENV_PORT_BLOCK - 1 > hi) {
+        add(`/environments/${i}/portBase`, `block ${e.portBase}-${e.portBase + ENV_PORT_BLOCK - 1} is outside account "${e.account}" port range ${lo}-${hi}`);
       }
-      if (collectorPort !== undefined && collectorPort >= e.portBase && collectorPort < e.portBase + BLOCK) {
-        add(`/environments/${i}/portBase`, `block ${e.portBase}-${e.portBase + BLOCK - 1} contains the collector port ${collectorPort}`);
+      if (collectorPort !== undefined && collectorPort >= e.portBase && collectorPort < e.portBase + ENV_PORT_BLOCK) {
+        add(`/environments/${i}/portBase`, `block ${e.portBase}-${e.portBase + ENV_PORT_BLOCK - 1} contains the collector port ${collectorPort}`);
       }
       blocks.push({ name: e.name, start: e.portBase, i });
     }
@@ -80,7 +78,7 @@ export function validateSemantics(config: DevhostConfig): ValidationIssue[] {
   for (let x = 0; x < blocks.length; x++) {
     for (let y = x + 1; y < blocks.length; y++) {
       const [a, b] = [blocks[x]!, blocks[y]!];
-      if (Math.abs(a.start - b.start) < BLOCK) {
+      if (Math.abs(a.start - b.start) < ENV_PORT_BLOCK) {
         add(`/environments/${b.i}/portBase`, `port block overlaps environment "${a.name}"`);
       }
     }

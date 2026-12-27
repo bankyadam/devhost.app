@@ -1,13 +1,14 @@
-const ENV_BLOCK = 100;
+import { ENV_PORT_BLOCK } from '@devhost/contract/lite';
+
 const ACCOUNT_BLOCK = 1000;
 const FIRST_ACCOUNT_PORT = 3000;
 
-/** Same rule as the CLI (`devhost env create`): first free 100-port block in the account range that avoids the collector. */
+/** Same rule as the CLI (`devhost env create`): first free environment block in the account range that avoids the collector. */
 export function predictEnvBlock(range: readonly [number, number] | readonly number[], takenBases: readonly number[], collectorPort: number): number | null {
   const [lo, hi] = [range[0]!, range[1]!];
-  for (let start = Math.ceil(lo / ENV_BLOCK) * ENV_BLOCK; start + ENV_BLOCK - 1 <= hi; start += ENV_BLOCK) {
-    const free = !takenBases.some((t) => Math.abs(t - start) < ENV_BLOCK);
-    if (free && !(collectorPort >= start && collectorPort < start + ENV_BLOCK)) return start;
+  for (let start = Math.ceil(lo / ENV_PORT_BLOCK) * ENV_PORT_BLOCK; start + ENV_PORT_BLOCK - 1 <= hi; start += ENV_PORT_BLOCK) {
+    const free = !takenBases.some((t) => Math.abs(t - start) < ENV_PORT_BLOCK);
+    if (free && !(collectorPort >= start && collectorPort < start + ENV_PORT_BLOCK)) return start;
   }
   return null;
 }
